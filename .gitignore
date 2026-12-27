@@ -1,0 +1,18 @@
+# LaTeX build outputs
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+# Compiled PDFs (rebuilt from the sources); the manuscript stays tracked
+*.pdf
+!paper/pickands-small-alpha-asymptotics.pdf
+!paper/figures/*.pdf
+
+# Python
+__pycache__/
+*.pyc

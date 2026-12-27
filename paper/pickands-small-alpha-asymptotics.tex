@@ -1,0 +1,670 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{framed}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\geometry{margin=2.5cm}
+
+\definecolor{linkcolor}{HTML}{0F4F9E}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=linkcolor,
+  citecolor=linkcolor,
+  urlcolor=linkcolor,
+  pdfauthor={Adrien Portier},
+  pdftitle={Exact Small-alpha Asymptotics and Freezing Transitions for Pickands and Piterbarg Constants}
+}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\PP}{\mathrm{P}}
+\newcommand{\EE}{\mathrm{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\ind}[1]{\mathbf{1}_{\{#1\}}}
+\providecommand{\oointerval}[2]{\mathopen{]}#1,#2\mathclose{[}}
+\providecommand{\ocinterval}[2]{\mathopen{]}#1,#2\mathclose{]}}
+\providecommand{\cointerval}[2]{\mathopen{[}#1,#2\mathclose{[}}
+
+\newenvironment{mainresult}
+  {\def\FrameCommand{{\color{black!60}\vrule width 1.2pt}\hspace{9pt}}%
+   \MakeFramed{\advance\hsize-\width\FrameRestore}}
+  {\endMakeFramed}
+
+\setlength{\emergencystretch}{2em}
+
+\title{Exact Small-$\alpha$ Asymptotics and Freezing Transitions\\ for Pickands and Piterbarg Constants}
+\author{Adrien Portier\thanks{Email: \href{mailto:portier.adrien@outlook.com}{portier.adrien@outlook.com}.}}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We determine the exact small-$\alpha$ logarithmic asymptotics of the Pickands, discrete Pickands, finite-horizon Pickands, and Piterbarg constants associated with fractional Brownian motion $B_\alpha$ of Hurst index $H = \alpha/2 \downarrow 0$. At the critical horizon scale $T_\alpha(a) = (a/\alpha)^{1/\alpha}$, we prove that $\lim_{\alpha \downarrow 0} \alpha \log \cH_\alpha(T_\alpha(a)) = f(a)$, where $f(a) = 2\sqrt{2a} - a/2$ for $0 < a \le 2$ and $f(a) = 3 + \log(a/2)$ for $a \ge 2$, exhibiting a $C^2$ freezing transition at $a = 2$. Consequently, for the continuous Pickands constant $\cH_\alpha$ and for every fixed mesh $\delta > 0$,
+\[
+\lim_{\alpha \downarrow 0} \bigl(\alpha \log \cH_\alpha - \log \alpha\bigr)
+= \lim_{\alpha \downarrow 0} \bigl(\alpha \log \cH_\alpha^\delta - \log \alpha\bigr)
+= 3 - \log 2,
+\]
+so $\cH_\alpha = \bigl(\frac{e^3}{2}\alpha\bigr)^{(1+o(1))/\alpha}$ and $\lim_{\alpha\downarrow 0}(\cH_\alpha\Gamma(1/\alpha))^\alpha = e^2/2 \approx 3.6945$. This closes the exponential-base gap between the lower bound $1.15279$ of Harper (2017) and the upper bound $7.81$ of Borovkov, Mishura, Novikov, and Zhitlukhin (2018). For the two-sided and one-sided Piterbarg constants $\cP_\alpha^{b,\R}$ and $\cP_\alpha^b$, we establish $\lim_{\alpha \downarrow 0} \alpha \log \cP_\alpha^{b,\R} = \lim_{\alpha \downarrow 0} \alpha \log \cP_\alpha^b = \Phi(b)$, where $\Phi$ is the Legendre transform of $f$: $\Phi(b) = 2 - \log(2b)$ for $0 < b \le 1/2$ and $\Phi(b) = 4/(1+2b)$ for $b \ge 1/2$. We also establish the exact non-exponential limits $\lim_{\alpha\downarrow 0}\sqrt{\alpha}\,\EE[\sup_{t \in [0,1]} B_\alpha(t)] = 2$ and $\lim_{\alpha\downarrow 0}\alpha\,\EE[\sup_{t\in\R}(\sqrt{2}\,B_\alpha(t) - c|t|^\alpha)] = 2/c$, and spell out the resulting tail-asymptotic consequences for rough stationary and non-stationary Gaussian processes.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Pickands constant, discrete Pickands constant, Piterbarg constant, fractional Brownian motion, small Hurst index, Gaussian comparison, freezing transition, extremes of Gaussian processes.
+
+\noindent\textbf{MSC 2020.} 60G15; 60G22; 60G70; 60G18.
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Definitions and probabilistic context}\label{subsec:defs}
+
+Let $(B_\alpha(t))_{t \in \R}$ be a two-sided standard fractional Brownian motion with parameter $\alpha \in \ocinterval{0}{2}$ (Hurst index $H = \alpha/2 \in \ocinterval{0}{1}$) \cite{MandelbrotVanNess1968}, namely a centered continuous Gaussian process with $B_\alpha(0) = 0$ and covariance
+\begin{equation}\label{eq:fbm-cov}
+\Cov\bigl(B_\alpha(s), B_\alpha(t)\bigr) = \frac{1}{2}\bigl(|s|^\alpha + |t|^\alpha - |t - s|^\alpha\bigr), \qquad s, t \in \R,
+\end{equation}
+so that $\EE[(B_\alpha(t) - B_\alpha(s))^2] = |t - s|^\alpha$. For $c > 0$, put
+\begin{equation}\label{eq:X-def}
+X_{\alpha, c}(t) \triangleq \sqrt{2}\,B_\alpha(t) - c|t|^\alpha, \qquad X_\alpha(t) \triangleq X_{\alpha, 1}(t),
+\end{equation}
+noting that $\EE[e^{X_\alpha(t)}] = 1$ for every $t \in \R$. Following \cite{Pickands1969a, Pickands1969b, Piterbarg1996}, we define:
+\begin{itemize}[leftmargin=2em]
+\item the \emph{finite-horizon Pickands constant} $\cH_\alpha(T) \triangleq \EE\bigl[\sup_{t \in [0, T]} e^{X_\alpha(t)}\bigr]$ for $T > 0$,
+\item the \emph{continuous Pickands constant} $\cH_\alpha \triangleq \lim_{T \to \infty} T^{-1}\cH_\alpha(T) \in \oointerval{0}{\infty}$,
+\item the \emph{discrete Pickands constant} $\cH_\alpha^\delta \triangleq \lim_{T \to \infty} T^{-1}\EE\bigl[\sup_{t \in [0, T] \cap \delta\Z} e^{X_\alpha(t)}\bigr]$ for $\delta > 0$,
+\item the \emph{two-sided and one-sided Piterbarg constants} for $b > 0$,
+\begin{equation}\label{eq:piterbarg-def}
+\cP_\alpha^{b,\R} \triangleq \EE\Bigl[\sup_{t \in \R} e^{X_{\alpha, 1+b}(t)}\Bigr], \qquad
+\cP_\alpha^b \triangleq \EE\Bigl[\sup_{t \ge 0} e^{X_{\alpha, 1+b}(t)}\Bigr],
+\end{equation}
+\item the \emph{expected unit-interval maximum} $\mathfrak{m}_\alpha \triangleq \EE\bigl[\sup_{t \in [0, 1]} B_\alpha(t)\bigr]$.
+\end{itemize}
+
+These quantities are not isolated special constants: they are the exact leading prefactors in the high-level excursion probabilities of Gaussian processes. If $(G(t))_{t \ge 0}$ is a centered stationary Gaussian process with unit variance and correlation $r(t) = 1 - |t|^\alpha + o(|t|^\alpha)$ as $t \to 0$ (with $r(t) < 1$ on $\ocinterval{0}{T}$), then Pickands' theorem \cite{Pickands1969a, Pickands1969b} yields
+\begin{equation}\label{eq:pickands-tail}
+\PP\Bigl(\sup_{t \in [0, T]} G(t) > u\Bigr) \sim \cH_\alpha\, T\, u^{2/\alpha}\,\bar{\Phi}(u) \qquad \text{as } u \to \infty,
+\end{equation}
+where $\bar{\Phi}(u) \triangleq 1 - \Phi(u)$ is the standard normal tail. On a discrete sampling grid of mesh $\delta u^{-2/\alpha}$, the same asymptotic holds with $\cH_\alpha$ replaced by $\cH_\alpha^\delta$ \cite{Piterbarg1996, BisewskiJasnovidov2025}. Likewise, if a non-stationary Gaussian process has a unique variance maximum $\sigma^2(t) = 1 - b|t - t_0|^\alpha + o(|t - t_0|^\alpha)$ matching its local correlation exponent $1 - \operatorname{Corr}(G(s), G(t)) \sim |t - s|^\alpha$, then Piterbarg's theorem \cite{Piterbarg1996} gives
+\begin{equation}\label{eq:piterbarg-tail}
+\begin{aligned}
+\PP\Bigl(\sup_{t \in [A, B]} G(t) > u\Bigr) &\sim \cP_\alpha^{b,\R}\,\bar{\Phi}(u) \quad (t_0 \in \oointerval{A}{B}), \\
+\PP\Bigl(\sup_{t \in [A, B]} G(t) > u\Bigr) &\sim \cP_\alpha^b\,\bar{\Phi}(u) \quad (t_0 \in \{A, B\}).
+\end{aligned}
+\end{equation}
+Similarly, $\cH_\alpha$ and $\cP_\alpha^b$ govern the overflow tails of fractional Brownian fluid queues \cite{HuslerPiterbarg1999, DebickiMandjes2011}.
+
+\subsection{The small-\texorpdfstring{$\alpha$}{alpha} regime and what was previously known}\label{subsec:lit}
+
+Exact values of $\cH_\alpha$ are known only at $\alpha = 1$ ($\cH_1 = 1$) and $\alpha = 2$ ($\cH_2 = 1/\sqrt{\pi}$). In the smooth limit $\alpha \uparrow 2$, the companion paper \cite{PortierLog2026} determines the expansion up to $o(2-\alpha)$, while explicit non-asymptotic bounds on $\ocinterval{0}{2}$ are established in \cite{PortierBounds2026}.
+
+The opposite rough limit $\alpha \downarrow 0$ (maximal irregularity $H \downarrow 0$) behaves very differently: $\cH_\alpha$ decays super-exponentially, at the leading scale $\alpha^{1/\alpha}$. By Stirling's formula, $\Gamma(1/\alpha)^{-\alpha} \sim e\alpha$, so comparing $\cH_\alpha$ with the former conjecture $1/\Gamma(1/\alpha)$ amounts to determining the exponential base
+\[
+B_0 \triangleq \lim_{\alpha \downarrow 0} \bigl(\cH_\alpha\,\Gamma(1/\alpha)\bigr)^\alpha
+= e^{-1}\lim_{\alpha \downarrow 0} \frac{\cH_\alpha^\alpha}{\alpha},
+\]
+equivalently $\lim_{\alpha \downarrow 0}(\alpha \log \cH_\alpha - \log \alpha) = 1 + \log B_0$. Prior to this work, the existence of this limit was open, and the best published bounds left a wide gap of nearly a factor of seven in the base $B_0$:
+\begin{itemize}[leftmargin=2em]
+\item \emph{Lower bound.} Harper \cite[Corollary~1]{Harper2017} proved $\cH_\alpha \ge c_{\mathrm{H}}\,\alpha^{5/2}(1.15279)^{1/\alpha}/\Gamma(1/\alpha)$ for an unspecified constant $c_{\mathrm{H}} > 0$, showing $\liminf_{\alpha \downarrow 0}(\cH_\alpha\Gamma(1/\alpha))^\alpha \ge 1.15279$ and refuting $\cH_\alpha = 1/\Gamma(1/\alpha)$ for small $\alpha$.
+\item \emph{Upper bound.} Combining Shao's inequality \cite{Shao1996} with a Chatterjee-chaining bound $\mathfrak{m}_\alpha < 1.695\,(\alpha/2)^{-1/2} \approx 2.397\,\alpha^{-1/2}$, Borovkov, Mishura, Novikov, and Zhitlukhin \cite[Remark~6]{BMNZ2018} obtained $\cH_\alpha < (21.23\,\alpha)^{1/\alpha}$ on $\ocinterval{0}{1}$, giving $\limsup_{\alpha\downarrow 0}(\cH_\alpha\Gamma(1/\alpha))^\alpha \le 21.23/e \approx 7.810$.
+\end{itemize}
+For the expected supremum $\mathfrak{m}_\alpha$, the order $\alpha^{-1/2}$ was known \cite{Shao1996, BMNZ2018}, with an upper constant near $2.397$, but the exact leading constant had not been determined, and no exact small-$\alpha$ logarithmic asymptotics were known for $\cH_\alpha(T)$, $\cH_\alpha^\delta$, $\cP_\alpha^{b,\R}$, or $\cP_\alpha^b$.
+
+\subsection{Main results}\label{subsec:main}
+
+Our three main theorems determine the exact small-$\alpha$ limits of all these quantities and reveal a $C^2$ freezing transition linking the finite-horizon Pickands constant and the Piterbarg constants through Legendre duality.
+
+\begin{mainresult}
+\begin{theorem}[Finite-horizon freezing transition and small-$\alpha$ Pickands constant]\label{thm:pickands}
+For $a > 0$, define the critical horizon $T_\alpha(a) \triangleq (a/\alpha)^{1/\alpha}$ and the $C^2$ function
+\begin{equation}\label{eq:f-def}
+f(a) \triangleq
+\begin{cases}
+2\sqrt{2a} - \dfrac{a}{2}, & 0 < a \le 2, \\[8pt]
+3 + \log\!\left(\dfrac{a}{2}\right), & a \ge 2.
+\end{cases}
+\end{equation}
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em]
+\item \textup{(Finite horizon.)} For every fixed $a > 0$,
+\begin{equation}\label{eq:HT-limit}
+\lim_{\alpha \downarrow 0} \alpha \log \cH_\alpha\bigl(T_\alpha(a)\bigr) = f(a).
+\end{equation}
+\item \textup{(Continuous and fixed-mesh discrete Pickands constants.)} For the continuous constant $\cH_\alpha$ and for every fixed mesh $\delta > 0$,
+\begin{equation}\label{eq:H-limit}
+\lim_{\alpha \downarrow 0} \bigl(\alpha \log \cH_\alpha - \log \alpha\bigr)
+= \lim_{\alpha \downarrow 0} \bigl(\alpha \log \cH_\alpha^\delta - \log \alpha\bigr)
+= 3 - \log 2.
+\end{equation}
+Equivalently, $\cH_\alpha = \bigl(\frac{e^3}{2}\,\alpha\bigr)^{(1+o(1))/\alpha}$ and
+\begin{equation}\label{eq:gamma-ratio}
+\lim_{\alpha \downarrow 0} \bigl(\cH_\alpha\,\Gamma(1/\alpha)\bigr)^\alpha = \frac{e^2}{2} \approx 3.694528.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\end{mainresult}
+
+Note that $f(2^-) = f(2^+) = 3$, $f'(2^-) = f'(2^+) = \frac{1}{2}$, and $f''(2^-) = f''(2^+) = -\frac{1}{4}$, whereas $f'''(2^-) = \frac{3}{16} \neq \frac{1}{4} = f'''(2^+)$: the transition at $a = 2$ is genuinely third-order ($C^2$ but not $C^3$). For $a \le 2$, the exponential maximum on $[0, T_\alpha(a)]$ is governed by a single global hierarchical cluster; at $a = 2$, the block growth rate saturates and for $a \ge 2$ the horizon splits into $(a/2)^{1/\alpha}$ effectively independent blocks of critical length $T_\alpha(2)$, yielding the linear-in-$T$ scaling $\log\cH_\alpha(T_\alpha(a)) \sim \alpha^{-1}(3 + \log(a/2))$.
+
+\begin{mainresult}
+\begin{theorem}[Small-$\alpha$ Piterbarg constants and Legendre duality]\label{thm:piterbarg}
+For every $b > 0$, define the $C^2$ function
+\begin{equation}\label{eq:Phi-def}
+\Phi(b) \triangleq \sup_{a > 0}\bigl(f(a) - a b\bigr) =
+\begin{cases}
+2 - \log(2b), & 0 < b \le \tfrac{1}{2}, \\[8pt]
+\dfrac{4}{1 + 2b}, & b \ge \tfrac{1}{2}.
+\end{cases}
+\end{equation}
+Then both the two-sided and one-sided Piterbarg constants satisfy, for every fixed $b > 0$,
+\begin{equation}\label{eq:P-limit}
+\lim_{\alpha \downarrow 0} \alpha \log \cP_\alpha^{b,\R}
+= \lim_{\alpha \downarrow 0} \alpha \log \cP_\alpha^b
+= \Phi(b).
+\end{equation}
+\end{theorem}
+\end{mainresult}
+
+Here $\Phi(1/2^-) = \Phi(1/2^+) = 2$, $\Phi'(1/2^-) = \Phi'(1/2^+) = -2$, $\Phi''(1/2^-) = \Phi''(1/2^+) = 4$, and $\Phi'''(1/2^-) = -16 \neq -12 = \Phi'''(1/2^+)$. The maximizer in \eqref{eq:Phi-def} is $a^*(b) = 8/(1+2b)^2 \le 2$ for $b \ge 1/2$ and $a^*(b) = 1/b \ge 2$ for $0 < b \le 1/2$, which identifies the exact spatial scale $T_\alpha(a^*(b))$ carrying the supremum in \eqref{eq:piterbarg-def}.
+
+\begin{mainresult}
+\begin{theorem}[Non-exponential suprema of rough fractional Brownian motion]\label{thm:nonexp}
+\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em]
+\item The expected unit-interval maximum $\mathfrak{m}_\alpha = \EE[\sup_{t \in [0, 1]} B_\alpha(t)]$ satisfies
+\begin{equation}\label{eq:m-limit}
+\lim_{\alpha \downarrow 0} \sqrt{\alpha}\,\mathfrak{m}_\alpha = 2.
+\end{equation}
+\item For every fixed $c > 0$,
+\begin{equation}\label{eq:drifted-limit}
+\lim_{\alpha \downarrow 0} \alpha\,\EE\Bigl[\sup_{t \in \R}\bigl(\sqrt{2}\,B_\alpha(t) - c|t|^\alpha\bigr)\Bigr]
+= \lim_{\alpha \downarrow 0} \alpha\,\EE\Bigl[\sup_{t \ge 0}\bigl(\sqrt{2}\,B_\alpha(t) - c t^\alpha\bigr)\Bigr]
+= \frac{2}{c}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\end{mainresult}
+
+In addition, the discrete Pickands constant remains asymptotically unchanged for every fixed $\delta > 0$, but undergoes a crossover at the super-exponential mesh scale $\delta_\alpha(\lambda) = (\lambda/\alpha)^{1/\alpha}$:
+
+\begin{proposition}[Discrete sampling crossover]\label{prop:discrete-crossover}
+For every fixed $\lambda > 4/e \approx 1.4715$, setting $\delta_\alpha(\lambda) \triangleq (\lambda/\alpha)^{1/\alpha}$, one has $\delta_\alpha(\lambda)\,\cH_\alpha^{\delta_\alpha(\lambda)} \to 1$ as $\alpha \downarrow 0$, and therefore
+\begin{equation}\label{eq:crossover}
+\lim_{\alpha \downarrow 0}\bigl(\alpha \log \cH_\alpha^{\delta_\alpha(\lambda)} - \log \alpha\bigr) = -\log \lambda.
+\end{equation}
+\end{proposition}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_freezing_profiles.pdf}
+\caption{The two $C^2$ freezing transitions in the small-$\alpha$ limit. Left: finite-horizon Pickands profile $f(a)$ (Theorem~\ref{thm:pickands}) with transition at $a = 2$. Right: Piterbarg profile $\Phi(b) = \sup_{a>0}(f(a) - ab)$ (Theorem~\ref{thm:piterbarg}) with dual transition at $b = 1/2$.}
+\label{fig:profiles}
+\end{figure}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.78\linewidth]{figures/fig_literature_gap.pdf}
+\caption{Resolution of the small-$\alpha$ scaling base $\lim_{\alpha \downarrow 0}(\cH_\alpha\,\Gamma(1/\alpha))^\alpha = e^2/2 \approx 3.6945$ (Theorem~\ref{thm:pickands}), compared with the earlier lower bound $1.15279$ of \cite{Harper2017} and upper bound $21.23/e \approx 7.81$ of \cite{BMNZ2018}.}
+\label{fig:gap}
+\end{figure}
+
+\subsection{Consequences for classical Gaussian probabilities}\label{subsec:consequences}
+
+Translating Theorems~\ref{thm:pickands}--\ref{thm:nonexp} and Proposition~\ref{prop:discrete-crossover} back into \eqref{eq:pickands-tail}--\eqref{eq:piterbarg-tail} yields four concrete probabilistic consequences for rough Gaussian processes ($H = \alpha/2 \downarrow 0$), closing longstanding quantitative gaps in the literature:
+
+\begin{enumerate}[label=\textup{(\arabic*)}, leftmargin=2em]
+\item \emph{Exact exponential scale of stationary excursion probabilities.} For any centered stationary Gaussian process with correlation $r(t) = 1 - |t|^\alpha + o(|t|^\alpha)$ (for example, a fractional Ornstein--Uhlenbeck process or a process with stretched-exponential correlation $e^{-|t|^\alpha}$), the high-level excursion probability \eqref{eq:pickands-tail} has leading coefficient $\cH_\alpha = \bigl(\frac{e^3}{2}\alpha\bigr)^{(1+o(1))/\alpha}$. Earlier bounds left an uncertainty factor of $(7.81/1.15279)^{1/\alpha} \approx 6.77^{1/\alpha}$ in this prefactor (already exceeding $10^{8}$ at $\alpha = 0.1$); Theorem~\ref{thm:pickands} eliminates this exponential ambiguity completely.
+\item \emph{Stability of discrete-time monitoring up to super-exponential meshes.} When a rough stationary Gaussian process is monitored on a discrete grid of step $\delta u^{-2/\alpha}$, \eqref{eq:H-limit} shows that discretization loses no exponential factor at all for any fixed $\delta > 0$: only when the rescaled mesh reaches the gigantic scale $\delta \asymp (\lambda/\alpha)^{1/\alpha}$ (Proposition~\ref{prop:discrete-crossover}) do the lattice points decouple so that $\delta\cH_\alpha^\delta \to 1$ and the excursion probability reduces to the Bonferroni sum over isolated grid points. This stands in sharp contrast with the smooth boundary $\alpha \uparrow 2$ \cite{PortierLog2026}, where discretization alters the leading correction already at the vanishing scale $\delta \asymp \sqrt{2 - \alpha}$.
+\item \emph{Localization versus spread in non-stationary excursions and queues.} In Piterbarg's tail \eqref{eq:piterbarg-tail} for a rough Gaussian process whose variance decays as $1 - b|t - t_0|^\alpha$ around its peak $t_0$, Theorem~\ref{thm:piterbarg} gives the exact prefactor scale $\exp(\Phi(b)/\alpha)$ and shows a structural phase change at $b = 1/2$: for steep variance decay ($b \ge 1/2$), excursions localize within a single subcritical window $T_\alpha(8/(1+2b)^2)$ around $t_0$, whereas for shallow variance decay ($0 < b < 1/2$), the excursion spreads over a supercritical horizon $T_\alpha(1/b) > T_\alpha(2)$ governed by the stationary Pickands regime. Moreover, interior and boundary peaks share the same exponential scale $\Phi(b)/\alpha$.
+\item \emph{Exact expected maximum of rough fractional Brownian motion.} Theorem~\ref{thm:nonexp}(i) pins down the exact asymptotic $\EE[\sup_{t \in [0, 1]} B_\alpha(t)] \sim 2\alpha^{-1/2}$ as $H = \alpha/2 \downarrow 0$ (replacing the prior upper constant $2.397$ of \cite{BMNZ2018} with the exact value $2$), and Theorem~\ref{thm:nonexp}(ii) gives the exact expectation $\frac{2}{c\alpha}(1+o(1))$ of the all-time drifted supremum $\sup_{t \ge 0}(\sqrt{2}\,B_\alpha(t) - ct^\alpha)$.
+\end{enumerate}
+
+\subsection{Mechanism of the proofs}\label{subsec:mechanism}
+
+As $\alpha \downarrow 0$, fractional Brownian motion exhibits a hierarchical ultrametric correlation structure: for $s, t \in [0, 1]$ with $|s - t| = e^{-u/\alpha}$ ($u > 0$), \eqref{eq:fbm-cov} gives $\Cov(B_\alpha(s), B_\alpha(t)) \to 1 - \frac{1}{2} e^{-u}$, which decomposes into a common Gaussian mode of variance $\frac{1}{2}$ plus a continuous branching tree of total variance $\frac{1}{2}$.
+\begin{itemize}[leftmargin=2em]
+\item \emph{Upper bounds:} An $M$-adic tree Gaussian process majorizes the variogram of $B_\alpha$ everywhere on $[0, 1]$, and after variance normalization via the AM--GM inequality it satisfies the exact Kahane--Slepian covariance comparison on geometric shells. A three-line Lyapunov recursion on the $M$-adic tree (Lemma~\ref{lem:lyapunov}) then yields simultaneously the sharp upper bound $2$ for $\sqrt{\alpha}\,\mathfrak{m}_\alpha$ and the exact profile $f(a)$ for $\cH_\alpha(T_\alpha(a))$.
+\item \emph{Lower bounds:} A self-similar $M$-ary Cantor tree embedded in $[0, 1]$ minorizes the variogram of $B_\alpha$, giving $\sqrt{\alpha}\,\mathfrak{m}_\alpha \ge 2 - o(1)$ by Sudakov--Fernique. Orthogonal conditioning on the interval average $\bar{B}_T = T^{-1}\int_0^T B_\alpha(t)\dd t$ captures the root variance $\frac{1}{2}T^\alpha$ and proves the sharp lower bound $f(a)$ for $a \le 2$. Finally, the exact block-telescoping identity for $\cH_\alpha$ at $L_2 = (1+\varepsilon)^{1/\alpha} T_\alpha(2)$ combined with Borell--TIS concentration across geometric shells with gap $2(\sqrt{u} - 1)^2 > 0$ yields $\liminf_{\alpha\downarrow 0}(\alpha\log\cH_\alpha - \log\alpha) \ge 3 - \log 2$ and completes both Theorems~\ref{thm:pickands} and~\ref{thm:piterbarg}.
+\end{itemize}
+
+\section{Tree Comparisons, Lyapunov Recursion, and Proof of Theorem~\ref{thm:nonexp}}\label{sec:trees}
+
+We first establish the two Gaussian tree comparisons and the Lyapunov recursion that drive all upper and lower bounds in this paper.
+
+\begin{lemma}[Lyapunov recursion on an $M$-adic tree]\label{lem:lyapunov}
+Let $M \ge 2$ and $L \ge 1$ be integers, and let $\sigma_1 \ge \sigma_2 \ge \dots \ge \sigma_L > 0$. Consider the centered Gaussian process on the leaves of the $M$-ary tree of depth $L$ defined by
+\[
+U_L(x) \triangleq \sum_{k=1}^L \sigma_k\,\xi_{x_1,\dots,x_k}, \qquad x = (x_1,\dots,x_L) \in \{1,\dots,M\}^L,
+\]
+where the variables $(\xi_v)$ indexed by all non-root nodes $v$ are i.i.d.\ standard normal. Then for every $\beta > 0$ and every nondecreasing sequence $1 \le p_1 \le p_2 \le \dots \le p_L$,
+\begin{equation}\label{eq:lyapunov}
+\log \EE\Bigl[\max_{x} e^{\beta U_L(x)}\Bigr]
+\le \sum_{k=1}^L \Bigl(\frac{\log M}{p_k} + \frac{1}{2}\,p_k \beta^2 \sigma_k^2\Bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $k \in \{0, 1, \dots, L\}$, let $W_k$ denote the maximum of $\exp(\beta \sum_{j=k+1}^L \sigma_j \xi)$ over a subtree rooted at depth $k$ (with $W_L \triangleq 1$). At depth $k - 1$, $W_{k-1} \stackrel{d}{=} \max_{1 \le i \le M} e^{\beta \sigma_k \xi_i} W_{k, i}$, where $\xi_1, \dots, \xi_M \sim \mathcal{N}(0, 1)$ and $W_{k, 1}, \dots, W_{k, M}$ are independent copies of $W_k$, all mutually independent. Setting $p_0 \triangleq 1$, since $p_{k-1} \le p_k$, Jensen's inequality and the elementary bound $\max_i y_i \le (\sum_i y_i^{p_k})^{1/p_k}$ yield
+\[
+\EE\bigl[W_{k-1}^{p_{k-1}}\bigr]^{1/p_{k-1}}
+\le \EE\bigl[W_{k-1}^{p_k}\bigr]^{1/p_k}
+\le \Bigl(M\,\EE\bigl[e^{p_k\beta\sigma_k\xi_1}\bigr]\,\EE\bigl[W_k^{p_k}\bigr]\Bigr)^{1/p_k}
+= M^{1/p_k} e^{\frac{1}{2} p_k \beta^2 \sigma_k^2}\, \EE\bigl[W_k^{p_k}\bigr]^{1/p_k}.
+\]
+Iterating from $k = 1$ to $k = L$ and taking logarithms gives \eqref{eq:lyapunov}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:nonexp}\textup{(i)}]
+\emph{Upper bound.} Fix $\Delta > 0$ and set $M = M(\alpha) \triangleq \lceil e^{\Delta/\alpha} \rceil$. Partition $[0, 1]$ into the $M$-adic intervals $I_k(t)$ of length $M^{-k}$ ($k \ge 1$). For any $s, t \in [0, 1]$ whose lowest common ancestor in the $M$-adic tree lies at depth $k(s, t) \ge 0$, we have $|s - t| \le M^{-k(s, t)}$. For any depth $L \ge 1$, define on the $M^L$ left endpoints $t_x \in [0, 1]$ of the level-$L$ intervals the tree Gaussian process
+\[
+U_L(x) \triangleq \sum_{k=1}^L \sigma_k\,\xi_{x_1,\dots,x_k} + \sigma_{\mathrm{rem}}\,\eta_x,
+\]
+where $\sigma_k^2 \triangleq \frac{1}{2}(1 - M^{-\alpha})M^{-(k-1)\alpha}$ ($1 \le k \le L$), $\sigma_{\mathrm{rem}}^2 \triangleq \frac{1}{2}M^{-L\alpha}$, and all node variables $(\xi_v)$ and leaf variables $(\eta_x)$ are i.i.d.\ standard normal. For any two distinct leaves $x \neq y$ with lowest common ancestor at depth $k \in \{0, \dots, L-1\}$,
+\[
+\EE\bigl[(U_L(x) - U_L(y))^2\bigr] = 2\sum_{j=k+1}^L \sigma_j^2 + 2\sigma_{\mathrm{rem}}^2 = M^{-k\alpha} \ge |t_x - t_y|^\alpha = \EE\bigl[(B_\alpha(t_x) - B_\alpha(t_y))^2\bigr].
+\]
+By the Sudakov--Fernique inequality \cite[Theorem~2.2.3]{AdlerTaylor2007}, $\EE[\max_x B_\alpha(t_x)] \le \EE[\max_x U_L(x)]$. Since $(\sigma_k)_{k \ge 1}$ is strictly decreasing, choosing any $\beta > 0$ with $\beta \sigma_1 \le \sqrt{2\log M}$ makes $p_k \triangleq \frac{\sqrt{2\log M}}{\beta \sigma_k} \ge 1$ strictly increasing in $k$. Applying Jensen's inequality and Lemma~\ref{lem:lyapunov} to the tree sum, and bounding the independent leaf term by $\sigma_{\mathrm{rem}}\sqrt{2\log(M^L)}$, we obtain
+\begin{align*}
+\EE\Bigl[\max_x U_L(x)\Bigr]
+&\le \frac{1}{\beta}\log \EE\Bigl[\max_x e^{\beta \sum_{k=1}^L \sigma_k\xi_{x_1,\dots,x_k}}\Bigr] + \sigma_{\mathrm{rem}}\sqrt{2 L \log M} \\
+&\le \sqrt{2\log M}\sum_{k=1}^L \sigma_k + M^{-L\alpha/2}\sqrt{L\log M}.
+\end{align*}
+Letting $L \to \infty$ (the $M$-adic grid is dense in $[0, 1]$ and $B_\alpha$ is continuous) yields
+\[
+\mathfrak{m}_\alpha \le \sqrt{2\log M}\sum_{k=1}^\infty \sigma_k
+= \sqrt{\log M}\,\frac{\sqrt{1 - M^{-\alpha}}}{1 - M^{-\alpha/2}}
+= \sqrt{\log M}\,\sqrt{\frac{1 + M^{-\alpha/2}}{1 - M^{-\alpha/2}}}.
+\]
+Multiplying by $\sqrt{\alpha}$, using $\alpha\log M \to \Delta$ and $M^{-\alpha/2} \to e^{-\Delta/2}$ as $\alpha \downarrow 0$, gives
+\[
+\limsup_{\alpha \downarrow 0} \sqrt{\alpha}\,\mathfrak{m}_\alpha \le \sqrt{\Delta\,\frac{1 + e^{-\Delta/2}}{1 - e^{-\Delta/2}}}.
+\]
+Letting $\Delta \downarrow 0$ yields $\limsup_{\alpha \downarrow 0} \sqrt{\alpha}\,\mathfrak{m}_\alpha \le 2$.
+
+\emph{Lower bound.} Fix an integer $M \ge 2$ and put $r \triangleq \frac{1}{2M}$, $c_0 \triangleq \frac{1 - M r}{M - 1} = \frac{1}{2(M - 1)} > 0$. Construct the self-similar $M$-ary Cantor set in $[0, 1]$ by iteratively placing $M$ sub-intervals of relative length $r$ equally spaced inside each parent interval, separated by gaps of relative length $c_0$. For any depth $n \ge 1$, pick one point $t_x \in [0, 1]$ in each of the $M^n$ level-$n$ sub-intervals ($x \in \{1, \dots, M\}^n$). Whenever two leaves $x \neq y$ have lowest common ancestor at depth $k \in \{0, \dots, n - 1\}$, their Euclidean separation satisfies $|t_x - t_y| \ge c_0 r^k$.
+
+Define the tree Gaussian process $G_n(x) = \sum_{k=1}^n \tau_k \xi_{x_1,\dots,x_k}$ with i.i.d.\ standard normal node variables $(\xi_v)$ and
+\[
+\tau_k^2 \triangleq \frac{1}{2} c_0^\alpha (1 - r^\alpha) r^{(k-1)\alpha} \quad (1 \le k \le n-1), \qquad
+\tau_n^2 \triangleq \frac{1}{2} c_0^\alpha r^{(n-1)\alpha}.
+\]
+Then for every $x \neq y$ with lowest common ancestor at depth $k \in \{0, \dots, n-1\}$,
+\begin{equation}\label{eq:cantor-vario}
+\EE\bigl[(G_n(x) - G_n(y))^2\bigr] = 2\sum_{j=k+1}^n \tau_j^2 = c_0^\alpha r^{k\alpha} \le |t_x - t_y|^\alpha = \EE\bigl[(B_\alpha(t_x) - B_\alpha(t_y))^2\bigr].
+\end{equation}
+By the Sudakov--Fernique inequality, $\mathfrak{m}_\alpha \ge \EE[\max_x B_\alpha(t_x)] \ge \EE[\max_x G_n(x)]$. Let $m_k$ be the expected maximum of a depth-$(n-k)$ subtree ($m_n = 0$). At level $k - 1$, picking the branch $i^* = \arg\max_{1 \le i \le M} \xi_i$ (which is independent of the $M$ subtree maxima $Y_1, \dots, Y_M$) gives
+\[
+m_{k-1} = \EE\Bigl[\max_{1 \le i \le M}(\tau_k \xi_i + Y_i)\Bigr] \ge \EE\bigl[\tau_k \xi_{i^*} + Y_{i^*}\bigr] = \tau_k\,\mu_M + m_k,
+\]
+where $\mu_M \triangleq \EE[\max_{1 \le i \le M} \xi_i]$. Summing from $k = 1$ to $n - 1$ and letting $n \to \infty$ gives
+\[
+\mathfrak{m}_\alpha \ge \mu_M \sum_{k=1}^\infty \frac{c_0^{\alpha/2}}{\sqrt{2}}\sqrt{1 - r^\alpha}\,r^{(k-1)\alpha/2}
+= \frac{\mu_M c_0^{\alpha/2}}{\sqrt{2}}\sqrt{\frac{1 + r^{\alpha/2}}{1 - r^{\alpha/2}}}.
+\]
+Since $c_0^{\alpha/2} \to 1$ and $1 - r^{\alpha/2} \sim \frac{\alpha}{2}\log(2M)$ as $\alpha \downarrow 0$, we obtain
+\[
+\liminf_{\alpha \downarrow 0} \sqrt{\alpha}\,\mathfrak{m}_\alpha \ge \frac{\sqrt{2}\,\mu_M}{\sqrt{\log(2M)}}.
+\]
+Since $\mu_M \sim \sqrt{2\log M}$ as $M \to \infty$, letting $M \to \infty$ gives $\liminf_{\alpha \downarrow 0} \sqrt{\alpha}\,\mathfrak{m}_\alpha \ge 2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:nonexp}\textup{(ii)}]
+By self-similarity $B_\alpha(t) \stackrel{d}{=} c^{-1/2} B_\alpha(c^{1/\alpha} t)$, rescaling time by $t = c^{-2/\alpha} s$ gives
+\[
+\sup_{t \in \R}\bigl(\sqrt{2}\,B_\alpha(t) - c|t|^\alpha\bigr) \stackrel{d}{=} \frac{1}{c}\sup_{s \in \R}\bigl(\sqrt{2}\,B_\alpha(s) - |s|^\alpha\bigr),
+\]
+and likewise on $\cointerval{0}{\infty}$, so it suffices to treat $c = 1$.
+
+\emph{Lower bound.} Restrict the supremum to $t \in [0, T]$ with $T \triangleq (2/\alpha)^{1/\alpha}$. On $[0, T]$, $t^\alpha \le 2/\alpha$, so by self-similarity and Theorem~\ref{thm:nonexp}(i),
+\[
+\EE\Bigl[\sup_{t \ge 0}\bigl(\sqrt{2}\,B_\alpha(t) - t^\alpha\bigr)\Bigr]
+\ge \sqrt{2}\,T^{\alpha/2}\,\mathfrak{m}_\alpha - T^\alpha
+= \frac{\sqrt{2}\cdot\sqrt{2}\,(2 + o(1))}{\alpha} - \frac{2}{\alpha} = \frac{2 + o(1)}{\alpha}.
+\]
+
+\emph{Upper bound.} Fix $\eta > 0$ small, set $u_k \triangleq e^{k\eta}$ ($k \in \Z$), and cover $\R\setminus\{0\}$ by the symmetric geometric shells $I_k \triangleq \{t \in \R : u_k \le \alpha |t|^\alpha \le u_{k+1}\}$. For $k \in \Z$, let $S_k \triangleq \sup_{t \in I_k}(\sqrt{2}\,B_\alpha(t) - |t|^\alpha)$. On $I_k$, $|t|^\alpha \ge u_k/\alpha$, while by symmetry and self-similarity $\EE[\sup_{t \in I_k}\sqrt{2}\,B_\alpha(t)] \le 2\sqrt{2}\,(u_{k+1}/\alpha)^{1/2}\mathfrak{m}_\alpha$ (more precisely, $\sup_{t \in I_k} B_\alpha(t) = \max(\sup_{t \in I_k^+} B_\alpha(t), \sup_{t \in I_k^-} B_\alpha(t))$, and by Borell--TIS \cite[Theorem~2.1.1]{AdlerTaylor2007} the maximum of two identically distributed Gaussian suprema exceeds their common mean by at most $\sqrt{2\pi}\,\sigma_k = O(\sqrt{u_{k+1}/\alpha}) = o(1/\alpha)$). Hence
+\[
+\EE[S_k] \le \frac{2\sqrt{2\,u_{k+1}} - u_k + o(1)}{\alpha} = \frac{2\sqrt{2\,u_k}\,e^{\eta/2} - u_k + o(1)}{\alpha}.
+\]
+Since $\max_{u > 0}(2\sqrt{2u}\,e^{\eta/2} - u) = 2 e^{\eta}$ (attained at $u = 2e^\eta$), and $2\sqrt{2 u_k}\,e^{\eta/2} - u_k \le 2 e^{\eta} - \frac{1}{4}(u_k - 8 e^\eta)_+$, each $S_k$ is a Gaussian supremum of maximal variance $\sigma_k^2 \le 2 u_{k+1}/\alpha$. Applying the Borell--TIS inequality to every shell $k \in \Z$ gives $\PP(S_k > \EE[S_k] + x) \le \exp(-\alpha x^2/(4 u_{k+1}))$. Splitting into the finite core $\{k : e^{-K} \le u_k \le e^K\}$ (at most $O(K/\eta)$ shells, contributing $O(\alpha^{-1/2}\sqrt{\log(K/\eta)}) = o(1/\alpha)$) and the tails $u_k < e^{-K}$ (where $S_k \le \sup_{|t|^\alpha \le e^{-K}/\alpha}\sqrt{2}\,B_\alpha(t)$ is handled as a single interval of mean $O(e^{-K/2}/\alpha)$) and $u_k > e^K$ (where the linear drift $-u_k/\alpha$ makes $\sum_{u_k > e^K}\PP(S_k > 2/\alpha)$ exponentially small in $1/\alpha$), we obtain
+\[
+\limsup_{\alpha \downarrow 0} \alpha\,\EE\Bigl[\sup_{t \in \R}\bigl(\sqrt{2}\,B_\alpha(t) - |t|^\alpha\bigr)\Bigr]
+\le \sup_{u > 0}\bigl(2\sqrt{2u}\,e^{\eta/2} - u\bigr) = 2 e^{\eta}.
+\]
+Letting $\eta \downarrow 0$ completes the proof.
+\end{proof}
+
+\section{Finite-Horizon Freezing and Small-\texorpdfstring{$\alpha$}{alpha} Pickands Constant: Proof of Theorem~\ref{thm:pickands}}\label{sec:pickands}
+
+We first record the elementary orthogonal decomposition of $B_\alpha$ with respect to its interval average.
+
+\begin{lemma}[Orthogonal decomposition around the interval average]\label{lem:ortho}
+For $L > 0$, define $\bar{B}_L \triangleq L^{-1}\int_0^L B_\alpha(s)\dd s$ and write
+\begin{equation}\label{eq:ortho}
+B_\alpha(t) = c_\alpha(t/L)\,\bar{B}_L + \widetilde{B}_\alpha(t), \qquad c_\alpha(x) \triangleq \frac{\Cov(B_\alpha(xL), \bar{B}_L)}{\Var(\bar{B}_L)},
+\end{equation}
+where $\widetilde{B}_\alpha$ is a centered Gaussian process independent of $\bar{B}_L$. Then:
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em]
+\item $\Var(\bar{B}_L) = \dfrac{L^\alpha}{\alpha + 2}$.
+\item For every $x \in \R$,
+\[
+c_\alpha(x) = \frac{\alpha + 2}{2}\Bigl(|x|^\alpha + \frac{1}{\alpha + 1} - \int_0^1 |x - u|^\alpha\dd u\Bigr).
+\]
+In particular, $c_\alpha(x) = 1 + O(\alpha)$ uniformly on $x \in [\frac{1}{2}, 1]$, and $c_\alpha(x) \le 1 + \frac{\alpha}{2}$ for every $x \ge 1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By self-similarity we set $L = 1$. Using \eqref{eq:fbm-cov},
+\[
+\Cov\bigl(B_\alpha(x), \bar{B}_1\bigr) = \frac{1}{2}\Bigl(|x|^\alpha + \int_0^1 u^\alpha\dd u - \int_0^1 |x - u|^\alpha\dd u\Bigr)
+= \frac{1}{2}\Bigl(|x|^\alpha + \frac{1}{\alpha + 1} - \int_0^1 |x - u|^\alpha\dd u\Bigr),
+\]
+and integrating over $x \in [0, 1]$ gives $\Var(\bar{B}_1) = \frac{1}{\alpha+1} - \frac{1}{(\alpha+1)(\alpha+2)} = \frac{1}{\alpha+2}$. On $x \in [\frac{1}{2}, 1]$, both $x^\alpha = 1 + O(\alpha)$ and $\int_0^1 |x - u|^\alpha\dd u = \frac{x^{\alpha+1} + (1-x)^{\alpha+1}}{\alpha+1} = \frac{1}{\alpha+1} + O(\alpha)$ uniformly, so $c_\alpha(x) = 1 + O(\alpha)$. For $x \ge 1$, the map $x \mapsto x^\alpha - \int_0^1 (x - u)^\alpha\dd u = \int_0^1 (x^\alpha - (x-u)^\alpha)\dd u$ is nonincreasing (its derivative $\alpha\int_0^1 (x^{\alpha-1} - (x-u)^{\alpha-1})\dd u \le 0$ for $\alpha \in \ocinterval{0}{1}$), so its maximum on $[1, \infty[$ is attained at $x = 1$, where $1 - \frac{1}{\alpha+1} + \frac{1}{\alpha+1} = 1$, yielding $c_\alpha(x) \le \frac{\alpha+2}{2} = 1 + \frac{\alpha}{2}$.
+\end{proof}
+
+Next we record the Kahane--Slepian comparison inequality for exponential maxima (a standard consequence of Gaussian integration by parts \cite{Slepian1962, AdlerTaylor2007}).
+
+\begin{lemma}[Exponential Kahane--Slepian comparison]\label{lem:kahane}
+Let $\mathbf{X}, \mathbf{Y}$ be centered Gaussian vectors in $\R^N$ such that $\Var(X_i) = \Var(Y_i)$ for all $i$ and $\Cov(X_i, X_j) \ge \Cov(Y_i, Y_j)$ for all $i \neq j$. Then for every deterministic vector $\mathbf{d} \in \R^N$ and every $\beta > 0$,
+\[
+\EE\Bigl[\max_{1 \le i \le N} e^{\beta X_i + d_i}\Bigr] \le \EE\Bigl[\max_{1 \le i \le N} e^{\beta Y_i + d_i}\Bigr].
+\]
+\end{lemma}
+
+\begin{proof}
+Approximate $\max_i e^{\beta x_i + d_i}$ monotonically from above by $F_p(\mathbf{x}) = (\sum_{i=1}^N e^{p(\beta x_i + d_i)})^{1/p}$ ($p > 1$). For $i \neq j$, $\partial_{x_i x_j}^2 F_p = (1 - p)\beta^2 e^{p(\beta(x_i+x_j)+d_i+d_j)}(\sum_k e^{p(\beta x_k+d_k)})^{1/p-2} \le 0$. Along the interpolation $\mathbf{X}(\theta) = \sqrt{1-\theta}\,\mathbf{X} + \sqrt{\theta}\,\mathbf{Y}$ ($\theta \in [0, 1]$), Gaussian integration by parts gives $\frac{\dd}{\dd\theta}\EE[F_p(\mathbf{X}(\theta))] = \frac{1}{2}\sum_{i \neq j}(\Cov(Y_i, Y_j) - \Cov(X_i, X_j))\EE[\partial_{x_i x_j}^2 F_p(\mathbf{X}(\theta))] \ge 0$. Letting $p \to \infty$ concludes.
+\end{proof}
+
+We also need the exact block-telescoping identity for $\cH_\alpha$ and $\cH_\alpha^\delta$.
+
+\begin{lemma}[Block-telescoping identity]\label{lem:block-tele}
+For every $\alpha \in \ocinterval{0}{2}$ and every $L > 0$,
+\begin{equation}\label{eq:block-tele}
+\cH_\alpha = \frac{1}{L}\,\EE\Bigl[\Bigl(\sup_{t \in [0, L]} e^{X_\alpha(t)} - \sup_{t \ge L} e^{X_\alpha(t)}\Bigr)_+\Bigr].
+\end{equation}
+Likewise, for every $\delta > 0$ and every $L \in \delta\N$,
+\begin{equation}\label{eq:block-tele-disc}
+\cH_\alpha^\delta = \frac{1}{L}\,\EE\Bigl[\Bigl(\sup_{t \in [0, L]\cap\delta\Z} e^{X_\alpha(t)} - \sup_{t \in [L, \infty[\cap\delta\Z} e^{X_\alpha(t)}\Bigr)_+\Bigr].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For any integer $n \ge 1$, put $A \triangleq \sup_{t \in [0, L]} e^{X_\alpha(t)}$ and $B_n \triangleq \sup_{t \in [L, nL]} e^{X_\alpha(t)}$. Under the tilted measure $\dd\mathrm{Q}/\dd\PP = e^{X_\alpha(L)}$ (which has mean $1$), the Gaussian process $Y(s) \triangleq X_\alpha(L + s) - X_\alpha(L)$ ($s \ge 0$) has mean $2\Cov(B_\alpha(L+s) - B_\alpha(L), B_\alpha(L)) - (L+s)^\alpha + L^\alpha = -s^\alpha$ and the same covariance as $\sqrt{2}\,B_\alpha(s)$ by stationarity of increments. Hence $\EE[B_n] = \EE_{\mathrm{Q}}[\sup_{s \in [0, (n-1)L]} e^{Y(s)}] = \cH_\alpha((n-1)L)$. Subtracting gives
+\[
+\cH_\alpha(nL) - \cH_\alpha((n-1)L) = \EE[\max(A, B_n) - B_n] = \EE[(A - B_n)_+].
+\]
+As $n \to \infty$, $(A - B_n)_+ \downarrow (A - \sup_{t \ge L} e^{X_\alpha(t)})_+$ monotonically with $0 \le (A - B_n)_+ \le A \in L^1$, so dominated convergence and Ces\`aro averaging yield \eqref{eq:block-tele}. Restricting $t$ to $\delta\Z$ with $L \in \delta\N$ gives \eqref{eq:block-tele-disc} identically.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pickands}]
+We split the argument into four steps.
+
+\medskip
+\noindent\emph{Step 1: Upper bound for $\cH_\alpha(T_\alpha(a))$ when $0 < a \le 2$.}
+Fix $a > 0$, small $\eta \in \oointerval{0}{\log 2}$, and small $\Delta > 0$. Set $T \triangleq T_\alpha(a) = (a/\alpha)^{1/\alpha}$. We first bound the outer shell $J_0 \triangleq [T e^{-\eta/\alpha}, T]$. Define the variance-normalized process $\widetilde{B}(t) \triangleq (T/t)^{\alpha/2} B_\alpha(t)$ on $J_0$. Then $\Var(\widetilde{B}(t)) = T^\alpha = a/\alpha$, and by the AM--GM inequality $(s^\alpha + t^\alpha)/(2(st)^{\alpha/2}) \ge 1$, for all $s, t \in J_0$:
+\[
+\Cov\bigl(\widetilde{B}(s), \widetilde{B}(t)\bigr) = T^\alpha \frac{s^\alpha + t^\alpha - |s - t|^\alpha}{2(st)^{\alpha/2}}
+\ge T^\alpha - \frac{e^\eta}{2}|s - t|^\alpha.
+\]
+Put $M \triangleq \lceil e^{\Delta/\alpha}\rceil$. On the $M$-adic tree of depth $L$ over $[0, T]$, define the centered Gaussian process
+\[
+V_L(t) \triangleq \sqrt{1 - \frac{e^\eta}{2}}\,T^{\alpha/2}\,Z_0 + e^{\eta/2}\,T^{\alpha/2}\Bigl(\sum_{k=1}^L \sigma_k\,\xi_{I_k(t/T)} + \sigma_{\mathrm{rem}}\,\eta_{I_L(t/T)}\Bigr),
+\]
+where $\sigma_k^2 = \frac{1}{2}(1 - M^{-\alpha})M^{-(k-1)\alpha}$, $\sigma_{\mathrm{rem}}^2 = \frac{1}{2}M^{-L\alpha}$, and $Z_0, (\xi_I), (\eta_I)$ are i.i.d.\ $\mathcal{N}(0, 1)$. On the $M$-adic grid $G_L \subset J_0$, $\Var(V_L(t)) = T^\alpha = \Var(\widetilde{B}(t))$ and $\Cov(V_L(s), V_L(t)) = T^\alpha - \frac{e^\eta}{2}T^\alpha M^{-k(s/T, t/T)\alpha} \le \Cov(\widetilde{B}(s), \widetilde{B}(t))$.
+
+Moreover, for $t \in J_0$, $(t/T)^{\alpha/2} \in [e^{-\eta/2}, 1]$, so $\sqrt{2}\,B_\alpha(t) - t^\alpha \le \max(0, \sqrt{2}\,\widetilde{B}(t)) - e^{-\eta} T^\alpha$. Applying Lemma~\ref{lem:kahane} on $G_L$ and passing to $L \to \infty$ (via sample continuity of $B_\alpha$), then evaluating $\EE[e^{\sqrt{2}\sqrt{1-e^\eta/2}\,T^{\alpha/2}Z_0}] = \exp((1 - e^\eta/2)T^\alpha)$ and applying Lemma~\ref{lem:lyapunov} with $\beta \triangleq \sqrt{2}\,e^{\eta/2}\,T^{\alpha/2} = \sqrt{2 a e^\eta/\alpha}$ and $p_k \triangleq \max\bigl(1,\, \frac{\sqrt{2\log M}}{\beta \sigma_k}\bigr)$ (which is nondecreasing in $k$), we obtain
+\[
+\limsup_{\alpha \downarrow 0} \alpha \log \EE\Bigl[\sup_{t \in J_0} e^{X_\alpha(t)}\Bigr]
+\le \Bigl(1 - \frac{e^\eta}{2} - e^{-\eta}\Bigr)a + \sum_{k=0}^\infty \Bigl(\frac{\Delta}{p_k^*} + \frac{1}{2}\,p_k^*\,a e^\eta (1 - e^{-\Delta})e^{-k\Delta}\Bigr),
+\]
+where $p_k^* \triangleq \max\bigl(1,\, \sqrt{\frac{2\Delta}{a e^\eta(1 - e^{-\Delta})e^{-k\Delta}}}\bigr)$. As $\Delta \downarrow 0$, the Riemann sum converges to the exact integral
+\[
+I(a e^\eta) \triangleq \int_0^\infty \min_{p \ge 1}\Bigl(\frac{1}{p} + \frac{1}{2}\,p\,a e^\eta e^{-u}\Bigr)\dd u.
+\]
+For $u \ge 0$, the unconstrained minimizer is $p(u) = \sqrt{2/(a e^\eta)} e^{u/2}$.
+\begin{itemize}[leftmargin=2em]
+\item If $a e^\eta \le 2$, then $p(u) \ge 1$ for all $u \ge 0$, so $I(a e^\eta) = \int_0^\infty \sqrt{2 a e^\eta} e^{-u/2}\dd u = 2\sqrt{2 a e^\eta}$.
+\item If $a e^\eta > 2$, then $p(u) = 1$ on $[0, u_*]$ with $u_* = \log(a e^\eta/2)$ and $p(u) > 1$ on $[u_*, \infty[$, yielding
+\begin{align*}
+I(a e^\eta)
+&= u_* + \frac{a e^\eta}{2}\bigl(1 - e^{-u_*}\bigr) + \int_{u_*}^\infty \sqrt{2 a e^\eta} e^{-u/2}\dd u \\
+&= \log\!\Bigl(\frac{a e^\eta}{2}\Bigr) + \frac{a e^\eta}{2} - 1 + 4 = 3 + \frac{a e^\eta}{2} + \log\!\Bigl(\frac{a e^\eta}{2}\Bigr).
+\end{align*}
+\end{itemize}
+Adding the root-minus-drift contribution $(1 - \frac{e^\eta}{2} - e^{-\eta})a \xrightarrow{\eta \downarrow 0} -\frac{a}{2}$ yields $f(a)$ for every $a > 0$.
+
+To pass from the outer shell $J_0 = [T e^{-\eta/\alpha}, T]$ to the full interval $[0, T]$, cover $[0, T]$ by the shells $J_r = [T e^{-(r+1)\eta/\alpha}, T e^{-r\eta/\alpha}]$ ($0 \le r < R$) plus the core $[0, T e^{-R\eta/\alpha}]$. By self-similarity, the shell $J_r$ has parameter $a_r = a e^{-r\eta} < a$. Since $a \mapsto f(a)$ is strictly increasing on $\oointerval{0}{\infty}$, each shell $J_r$ satisfies the upper bound $\exp((f(a) + O(\eta))/\alpha)$, and on the core $[0, T e^{-R\eta/\alpha}]$ the bound $\EE[\sup_{[0, S]} e^{\sqrt{2}B_\alpha(t)}] \le \exp(O(S^\alpha) + \sqrt{2} S^{\alpha/2}\mathfrak{m}_\alpha)$ (from Borell--TIS) contributes at most $O(e^{-R\eta/2}/\alpha)$ for large fixed $R$. Summing the $R + 1$ terms and letting $\eta \downarrow 0$ yields
+\begin{equation}\label{eq:HT-ub}
+\limsup_{\alpha \downarrow 0} \alpha \log \cH_\alpha\bigl(T_\alpha(a)\bigr) \le f(a) \qquad \text{for every } a > 0.
+\end{equation}
+In particular, by subadditivity $\cH_\alpha \le \cH_\alpha(T_\alpha(2))/T_\alpha(2)$ and $\cH_\alpha^\delta \le \cH_\alpha$, we immediately get
+\begin{equation}\label{eq:H-ub}
+\limsup_{\alpha \downarrow 0}\bigl(\alpha \log \cH_\alpha^\delta - \log \alpha\bigr)
+\le \limsup_{\alpha \downarrow 0}\bigl(\alpha \log \cH_\alpha - \log \alpha\bigr)
+\le f(2) - \log 2 = 3 - \log 2.
+\end{equation}
+
+\medskip
+\noindent\emph{Step 2: Lower bound for $\cH_\alpha(T_\alpha(a))$ when $0 < a \le 2$.}
+Let $T = T_\alpha(a)$ and decompose $B_\alpha(t) = c_\alpha(t/T)\bar{B}_T + \widetilde{B}_\alpha(t)$ as in Lemma~\ref{lem:ortho}. On $[T/2, T]$, $c_\alpha(t/T) = 1 + O(\alpha)$ uniformly, while $\EE[|\bar{B}_T|] = O(\alpha^{-1/2}) = o(1/\alpha)$, so by Theorem~\ref{thm:nonexp}(i) and stationarity of increments,
+\[
+\EE\Bigl[\sup_{t \in [T/2, T]} \widetilde{B}_\alpha(t)\Bigr]
+\ge \EE\Bigl[\sup_{t \in [T/2, T]} B_\alpha(t)\Bigr] - O(\alpha^{-1/2})
+= (T/2)^{\alpha/2}\mathfrak{m}_\alpha - O(\alpha^{-1/2}) = \frac{(2 - o(1))\sqrt{a}}{\alpha}.
+\]
+Restricting to the event $\{\bar{B}_T \ge 0\}$, using the independence of $\bar{B}_T$ and $\widetilde{B}_\alpha$, and applying Jensen's inequality to $\widetilde{B}_\alpha$ gives
+\[
+\cH_\alpha(T) \ge e^{-T^\alpha}\,\EE\bigl[e^{\sqrt{2}(1 - C\alpha)\bar{B}_T}\ind{\bar{B}_T \ge 0}\bigr]\,
+\exp\Bigl(\sqrt{2}\,\EE\Bigl[\sup_{t \in [T/2, T]} \widetilde{B}_\alpha(t)\Bigr]\Bigr).
+\]
+Since $\Var(\bar{B}_T) = T^\alpha/(\alpha+2) = a/(\alpha(\alpha+2))$, the truncated Gaussian moment is at least $\frac{1}{2}\exp((1-C\alpha)^2\Var(\bar{B}_T)) = \exp((a/2 - o(1))/\alpha)$. Taking $\alpha\log$ yields
+\begin{equation}\label{eq:HT-lb-sub}
+\liminf_{\alpha \downarrow 0} \alpha \log \cH_\alpha\bigl(T_\alpha(a)\bigr) \ge 2\sqrt{2a} + \frac{a}{2} - a = 2\sqrt{2a} - \frac{a}{2} \qquad (a > 0).
+\end{equation}
+
+\medskip
+\noindent\emph{Step 3: Lower bound for $\cH_\alpha$ and for $\cH_\alpha(T_\alpha(a))$ when $a \ge 2$.}
+Fix a small $\varepsilon > 0$. Set $L_1 \triangleq T_\alpha(2) = (2/\alpha)^{1/\alpha}$ and $L_2 \triangleq (1 + \varepsilon)^{1/\alpha} L_1 = T_\alpha(2 + 2\varepsilon)$. By Lemma~\ref{lem:block-tele} applied at block length $L_2$,
+\begin{equation}\label{eq:block-lb-start}
+\cH_\alpha \ge \frac{1}{L_2}\,\EE\Bigl[\Bigl(\sup_{t \in [L_1/2, L_1]} e^{X_\alpha(t)} - \sup_{t \ge L_2} e^{X_\alpha(t)}\Bigr)_+\Bigr].
+\end{equation}
+Decompose $B_\alpha(t) = c_\alpha(t/L_1)\,\bar{B}_{L_1} + \widetilde{B}_\alpha(t)$ using Lemma~\ref{lem:ortho}, and restrict the expectation in \eqref{eq:block-lb-start} to the tilting event
+\[
+\mathcal{A} \triangleq \Bigl\{\bar{B}_{L_1} \in \Bigl[\frac{\sqrt{2}}{\alpha},\, \frac{\sqrt{2}}{\alpha} + 1\Bigr]\Bigr\}.
+\]
+Since $\Var(\bar{B}_{L_1}) = 2/(\alpha(\alpha+2)) = \frac{1}{\alpha}(1 - \frac{\alpha}{2} + O(\alpha^2))$, we have $\PP(\mathcal{A}) = \exp\bigl(-\frac{1 + o(1)}{\alpha}\bigr)$.
+
+We now condition on $\bar{B}_{L_1} = z \in [\frac{\sqrt{2}}{\alpha}, \frac{\sqrt{2}}{\alpha} + 1]$ (noting that $\widetilde{B}_\alpha$ is independent of $\bar{B}_{L_1}$):
+\begin{enumerate}[label=(\alph*), leftmargin=2em]
+\item \emph{Inner maximum on $[L_1/2, L_1]$.} On $[L_1/2, L_1]$, $c_\alpha(t/L_1) = 1 + O(\alpha)$ uniformly, so $\sqrt{2}\,c_\alpha(t/L_1) z - t^\alpha \ge -O(1)$. Moreover, $\EE[\sup_{t \in [L_1/2, L_1]}\sqrt{2}\,\widetilde{B}_\alpha(t)] \ge (4 - o(1))/\alpha$, while $\sup_{t \in [L_1/2, L_1]}\Var(\sqrt{2}\,\widetilde{B}_\alpha(t)) \le 2 L_1^\alpha = 4/\alpha$. By Borell--TIS concentration, for any $\eta > 0$,
+\[
+\PP\Bigl(\sup_{t \in [L_1/2, L_1]} X_\alpha(t) \ge \frac{4 - \eta}{\alpha} \;\Big|\; \bar{B}_{L_1} = z\Bigr) \longrightarrow 1 \qquad (\alpha \downarrow 0).
+\]
+\item \emph{Outer tail on $[L_2, \infty[$.} Cover $[L_2, \infty[$ by the geometric shells $K_r \triangleq \{t \ge L_2 : u_r \le (t/L_1)^\alpha \le u_{r+1}\}$, where $u_r \triangleq (1 + \varepsilon) e^{r\eta}$ ($r \ge 0$) and $\eta \in \oointerval{0}{\varepsilon^4}$ is small. For every $t \in K_r$, Lemma~\ref{lem:ortho}(ii) gives $c_\alpha(t/L_1) \le 1 + \frac{\alpha}{2}$, whence $\sqrt{2}\,c_\alpha(t/L_1) z \le \frac{2}{\alpha} + O(1)$, while $-t^\alpha \le -\frac{2 u_r}{\alpha}$. For the independent process $\widetilde{B}_\alpha$, we have $\EE[\sup_{t \in K_r}\sqrt{2}\,\widetilde{B}_\alpha(t)] \le \frac{4\sqrt{u_{r+1}} + o(1)}{\alpha}$ (by Theorem~\ref{thm:nonexp}(i)) and $\sup_{t \in K_r}\Var(\sqrt{2}\,\widetilde{B}_\alpha(t)) \le \frac{4 u_{r+1}}{\alpha}$. Therefore,
+\begin{align*}
+\EE\Bigl[\sup_{t \in K_r} X_\alpha(t) \;\Big|\; \bar{B}_{L_1} = z\Bigr]
+&\le \frac{2 - 2 u_r + 4\sqrt{u_{r+1}} + o(1)}{\alpha} \\
+&= \frac{4 - 2(\sqrt{u_r} - 1)^2 + 4\sqrt{u_r}(e^{\eta/2} - 1) + o(1)}{\alpha}.
+\end{align*}
+Because $u_r \ge 1 + \varepsilon$ and $\eta < \varepsilon^4$, the positive gap satisfies
+\[
+g_r \triangleq 2(\sqrt{u_r} - 1)^2 - 4\sqrt{u_r}(e^{\eta/2} - 1) \ge c_\varepsilon\, u_r \qquad (r \ge 0)
+\]
+for a constant $c_\varepsilon > 0$ depending only on $\varepsilon$ (taking $\eta$ sufficiently small). Choosing $\eta_0 = \frac{1}{4} c_\varepsilon$, Borell--TIS on each shell $K_r$ gives
+\[
+\PP\Bigl(\sup_{t \in K_r} X_\alpha(t) \ge \frac{4 - 2\eta_0}{\alpha} \;\Big|\; \bar{B}_{L_1} = z\Bigr)
+\le \exp\Bigl(-\frac{(g_r - 2\eta_0)^2}{8 u_{r+1}\alpha}\Bigr) \le \exp\Bigl(-\frac{c'_\varepsilon u_r}{\alpha}\Bigr).
+\]
+Summing over $r \ge 0$ (since $u_r = (1+\varepsilon)e^{r\eta}$ grows geometrically), the probability that $\sup_{t \ge L_2} X_\alpha(t) \ge (4 - 2\eta_0)/\alpha$ tends to $0$ exponentially fast as $\alpha \downarrow 0$.
+\end{enumerate}
+
+Combining (a) and (b) in \eqref{eq:block-lb-start} yields, for all sufficiently small $\alpha$,
+\[
+\cH_\alpha \ge \frac{1}{2 L_2}\Bigl(e^{(4 - \eta_0)/\alpha} - e^{(4 - 2\eta_0)/\alpha}\Bigr)\PP(\mathcal{A})
+\ge \frac{1}{4(2 + 2\varepsilon)^{1/\alpha}}\,\alpha^{1/\alpha}\,\exp\Bigl(\frac{3 - \eta_0 - o(1)}{\alpha}\Bigr).
+\]
+Taking $\alpha\log(\cdot) - \log\alpha$ and letting $\alpha \downarrow 0$ and then $\varepsilon \downarrow 0$ (so $\eta_0 \downarrow 0$) proves
+\begin{equation}\label{eq:H-lb}
+\liminf_{\alpha \downarrow 0}\bigl(\alpha \log \cH_\alpha - \log\alpha\bigr) \ge 3 - \log 2.
+\end{equation}
+Together with \eqref{eq:H-ub}, this establishes \eqref{eq:H-limit} for $\cH_\alpha$, and Stirling's formula $\Gamma(1/\alpha)^\alpha \sim (e\alpha)^{-1}$ gives \eqref{eq:gamma-ratio}. Finally, since $\cH_\alpha(T)$ is subadditive in $T$, we have $\cH_\alpha(T) \ge T\,\cH_\alpha$ for every $T > 0$; setting $T = T_\alpha(a) = (a/\alpha)^{1/\alpha}$ yields $\liminf_{\alpha\downarrow 0} \alpha\log\cH_\alpha(T_\alpha(a)) \ge \log a + (3 - \log 2) = 3 + \log(a/2)$ for every $a \ge 2$. Combined with \eqref{eq:HT-ub} and \eqref{eq:HT-lb-sub}, this proves \eqref{eq:HT-limit}.
+
+\medskip
+\noindent\emph{Step 4: Fixed-mesh discrete Pickands constant $\cH_\alpha^\delta$.}
+Fix $\delta > 0$. The upper bound $\cH_\alpha^\delta \le \cH_\alpha$ is immediate. For the lower bound, apply \eqref{eq:block-tele-disc} with $L_2^{(\delta)} \triangleq \delta\lceil L_2/\delta\rceil$ (so $L_2^{(\delta)} = L_2(1 + o(1))$). The outer supremum over $[L_2^{(\delta)}, \infty[\cap\delta\Z$ is at most the continuous supremum over $[L_2, \infty[$, so part~(b) of Step~3 applies unchanged. For part~(a), fix $M \ge 2$, $r = 1/(2M)$, and depth $n = \lceil K/\alpha\rceil$ (for large fixed $K$), and snap each Cantor leaf $t_x \in [L_1/2, L_1]$ from the proof of Theorem~\ref{thm:nonexp}(i) to its nearest lattice point $\hat{t}_x \in [L_1/2, L_1] \cap \delta\Z$. Because the minimum spacing between distinct Cantor leaves in $[L_1/2, L_1]$ is $\frac{1}{2}L_1 c_0 r^{n-1} \ge \frac{1}{2} c_0 \alpha^{-1/\alpha} e^{-K\log(2M)/\alpha} \gg \delta$ as $\alpha \downarrow 0$, we have $|\hat{t}_x - \hat{t}_y| \ge (1 - o(1))|t_x - t_y|$ uniformly over all distinct leaves $x \neq y$. Thus the Sudakov--Fernique lower bound on $[L_1/2, L_1]\cap\delta\Z$ yields $\EE[\sup_{t \in [L_1/2, L_1]\cap\delta\Z} B_\alpha(t)] \ge (2\sqrt{2} - o(1))/\alpha$, and part~(a) of Step~3 holds identically on $\delta\Z$, proving $\liminf_{\alpha\downarrow 0}(\alpha\log\cH_\alpha^\delta - \log\alpha) \ge 3 - \log 2$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:discrete-crossover}]
+Applying \eqref{eq:block-tele-disc} with $L = \delta$ gives $\delta\cH_\alpha^\delta = \EE\bigl[\bigl(1 - \sup_{k \ge 1} e^{X_\alpha(k\delta)}\bigr)_+\bigr] = 1 - \EE\bigl[\min\bigl(1, \sup_{k \ge 1} e^{X_\alpha(k\delta)}\bigr)\bigr]$. For each $k \ge 1$, direct Gaussian integration yields $\EE[\min(1, e^{X_\alpha(k\delta)})] = 2\bar{\Phi}(\sqrt{(k\delta)^\alpha/2})$. Putting $\delta = \delta_\alpha(\lambda) = (\lambda/\alpha)^{1/\alpha}$, the union bound and $\bar{\Phi}(x) \le \frac{1}{2}e^{-x^2/2}$ ($x > 0$) give
+\[
+1 - \delta\cH_\alpha^\delta \le \sum_{k=1}^\infty e^{-\frac{k^\alpha \lambda}{4\alpha}}
+\le e^{-\frac{\lambda}{4\alpha}} + \int_1^\infty e^{-\frac{x^\alpha \lambda}{4\alpha}}\dd x
+= e^{-\frac{\lambda}{4\alpha}} + \frac{1}{\alpha}\int_\lambda^\infty \frac{1}{u}\exp\Bigl(\frac{1}{\alpha}\Bigl(\log\frac{u}{\lambda} - \frac{u}{4}\Bigr)\Bigr)\dd u.
+\]
+The function $g(u) \triangleq \log(u/\lambda) - u/4$ on $\cointerval{\lambda}{\infty}$ attains its unique global maximum either at $u = \lambda$ (if $\lambda \ge 4$, value $-\lambda/4 < 0$) or at $u = 4$ (if $\lambda < 4$, value $\log(4/(e\lambda))$). Whenever $\lambda > 4/e$, $\max_{u \ge \lambda} g(u) < 0$ strictly, so the integral tends to $0$ exponentially fast as $\alpha \downarrow 0$. Hence $\delta_\alpha(\lambda)\cH_\alpha^{\delta_\alpha(\lambda)} \to 1$, and \eqref{eq:crossover} follows from $\alpha\log\delta_\alpha(\lambda) = \log\lambda - \log\alpha$.
+\end{proof}
+
+\section{Small-\texorpdfstring{$\alpha$}{alpha} Piterbarg Constants: Proof of Theorem~\ref{thm:piterbarg}}\label{sec:piterbarg}
+
+\begin{proof}[Proof of Theorem~\ref{thm:piterbarg}]
+First compute the Legendre transform $\Phi(b) = \sup_{a > 0}(f(a) - ab)$ from \eqref{eq:f-def}. On $\ocinterval{0}{2}$, $f'(a) = \sqrt{2/a} - \frac{1}{2}$ decreases strictly from $+\infty$ to $\frac{1}{2}$; solving $f'(a) = b$ gives $a^*(b) = 8/(1+2b)^2 \in \ocinterval{0}{2}$ whenever $b \ge \frac{1}{2}$, with value $f(a^*) - ba^* = 4/(1+2b)$. On $\cointerval{2}{\infty}$, $f'(a) = 1/a$ decreases strictly from $\frac{1}{2}$ to $0$; solving $f'(a) = b$ gives $a^*(b) = 1/b \ge 2$ whenever $0 < b \le \frac{1}{2}$, with value $3 + \log(1/(2b)) - 1 = 2 - \log(2b)$. This verifies \eqref{eq:Phi-def}.
+
+\emph{Lower bound.} Since $\cP_\alpha^{b,\R} \ge \cP_\alpha^b$, it suffices to bound $\cP_\alpha^b$ from below. For any fixed $a > 0$, restrict the supremum in \eqref{eq:piterbarg-def} to $[0, T_\alpha(a)]$. Since $b t^\alpha \le b T_\alpha(a)^\alpha = ab/\alpha$ on $[0, T_\alpha(a)]$,
+\[
+\cP_\alpha^b \ge \EE\Bigl[\sup_{t \in [0, T_\alpha(a)]} e^{X_\alpha(t) - b t^\alpha}\Bigr] \ge e^{-ab/\alpha}\,\cH_\alpha\bigl(T_\alpha(a)\bigr).
+\]
+By Theorem~\ref{thm:pickands}(i), $\liminf_{\alpha\downarrow 0} \alpha\log\cP_\alpha^b \ge f(a) - ab$. Taking the supremum over $a > 0$ yields $\liminf_{\alpha\downarrow 0}\alpha\log\cP_\alpha^b \ge \Phi(b)$.
+
+\emph{Upper bound.} Since $\cP_\alpha^b \le \cP_\alpha^{b,\R} \le 2\,\cP_\alpha^b$ (by symmetry of $B_\alpha$ and $\max(X, Y) \le X + Y$ for $X, Y \ge 0$), it suffices to bound $\cP_\alpha^b$ from above. Fix small $\eta > 0$ and large $A > 2/b$, and cover $\cointerval{0}{\infty}$ by:
+\begin{itemize}[leftmargin=2em]
+\item the small core $K_- \triangleq [0, T_\alpha(\eta)]$, on which $\EE[\sup_{K_-} e^{X_{\alpha,1+b}(t)}] \le \cH_\alpha(T_\alpha(\eta))$, giving $\limsup_{\alpha\downarrow 0} \alpha\log(\cdot) \le f(\eta) \to 0 < \Phi(b)$;
+\item the finite family of geometric shells $K_r \triangleq [T_\alpha(a_r), T_\alpha(a_{r+1})]$ with $a_r \triangleq \eta e^{r\eta}$ covering $[T_\alpha(\eta), T_\alpha(A)]$: on each $K_r$, $b t^\alpha \ge b a_r/\alpha$, so $\EE[\sup_{K_r} e^{X_{\alpha,1+b}(t)}] \le e^{-ba_r/\alpha}\cH_\alpha(T_\alpha(a_{r+1}))$, whence by Theorem~\ref{thm:pickands}(i)
+\[
+\limsup_{\alpha\downarrow 0} \alpha\log \EE\Bigl[\sup_{t \in K_r} e^{X_{\alpha,1+b}(t)}\Bigr]
+\le f(a_{r+1}) - b a_r \le \Phi(b) + O(\eta);
+\]
+\item the outer tail $K_+ \triangleq \cointerval{T_\alpha(A)}{\infty}$, covered by the dyadic shells $D_m \triangleq [T_\alpha(2^m A), T_\alpha(2^{m+1} A)]$ ($m \ge 0$). On $D_m$, $b t^\alpha \ge b 2^m A/\alpha$, while by subadditivity and Theorem~\ref{thm:pickands}(i),
+\begin{align*}
+\EE\Bigl[\sup_{t \in D_m} e^{X_\alpha(t)}\Bigr]
+&\le \cH_\alpha\bigl(T_\alpha(2^{m+1} A)\bigr)
+\le \Bigl\lceil\frac{T_\alpha(2^{m+1}A)}{T_\alpha(2)}\Bigr\rceil \cH_\alpha\bigl(T_\alpha(2)\bigr) \\
+&= \exp\Bigl(\frac{3 + \log(2^m A) + o(1)}{\alpha}\Bigr),
+\end{align*}
+uniformly in $m \ge 0$ (since $T_\alpha(2^{m+1}A)/T_\alpha(2) = (2^m A)^{1/\alpha}$). Hence
+\[
+\sum_{m=0}^\infty \EE\Bigl[\sup_{t \in D_m} e^{X_{\alpha,1+b}(t)}\Bigr]
+\le \sum_{m=0}^\infty \exp\Bigl(\frac{3 + \log(2^m A) - b 2^m A + o(1)}{\alpha}\Bigr) \longrightarrow 0
+\]
+as $\alpha \downarrow 0$ once $A$ is chosen large enough that $b A > 3 + \log A + 1$.
+\end{itemize}
+Summing the expectations over $K_-$, the finitely many shells $K_r$, and $K_+$, and letting $\eta \downarrow 0$, yields $\limsup_{\alpha\downarrow 0}\alpha\log\cP_\alpha^b \le \Phi(b)$.
+\end{proof}
+
+\section*{Declarations}
+
+\paragraph{Code and data availability.}
+The proofs use no numerical computation. The script \texttt{verification/verify\_and\_plot.py} checking the analytical identities and generating Figures~\ref{fig:profiles} and~\ref{fig:gap} is available at\\
+\url{https://github.com/AdrienPortier/pickands-small-alpha-asymptotics}.
+
+\paragraph{Funding.}
+This work received no external funding.
+
+\begin{thebibliography}{99}
+
+\bibitem{AdlerTaylor2007}
+Adler, R.~J. and Taylor, J.~E. (2007).
+\emph{Random Fields and Geometry}.
+Springer Monographs in Mathematics, Springer, New York.
+
+\bibitem{BisewskiJasnovidov2025}
+Bisewski, K. and Jasnovidov, G. (2025).
+On the speed of convergence of discrete Pickands constants to continuous ones.
+\emph{Journal of Applied Probability}, 62(1), 111--135.
+
+\bibitem{BMNZ2018}
+Borovkov, K., Mishura, Y., Novikov, A., and Zhitlukhin, M. (2018).
+New and refined bounds for expected maxima of fractional Brownian motion.
+\emph{Statistics \& Probability Letters}, 137, 142--147.
+
+\bibitem{DebickiMandjes2011}
+D\k{e}bicki, K. and Mandjes, M. (2011).
+Open problems in Gaussian fluid queueing theory.
+\emph{Queueing Systems}, 68(3), 267--273.
+
+\bibitem{Harper2017}
+Harper, A.~J. (2017).
+Pickands' constant $H_\alpha$ does not equal $1/\Gamma(1/\alpha)$, for small $\alpha$.
+\emph{Bernoulli}, 23(1), 582--602.
+
+\bibitem{HuslerPiterbarg1999}
+H\"usler, J. and Piterbarg, V. (1999).
+Extremes of a certain class of Gaussian processes.
+\emph{Stochastic Processes and their Applications}, 83(2), 257--271.
+
+\bibitem{MandelbrotVanNess1968}
+Mandelbrot, B.~B. and Van Ness, J.~W. (1968).
+Fractional Brownian motions, fractional noises and applications.
+\emph{SIAM Review}, 10(4), 422--437.
+
+\bibitem{Pickands1969a}
+Pickands, J., III (1969a).
+Upcrossing probabilities for stationary Gaussian processes.
+\emph{Transactions of the American Mathematical Society}, 145, 51--73.
+
+\bibitem{Pickands1969b}
+Pickands, J., III (1969b).
+Asymptotic properties of the maximum in a stationary Gaussian process.
+\emph{Transactions of the American Mathematical Society}, 145, 75--86.
+
+\bibitem{Piterbarg1996}
+Piterbarg, V.~I. (1996).
+\emph{Asymptotic Methods in the Theory of Gaussian Processes and Fields}.
+Translations of Mathematical Monographs, Vol.~148, American Mathematical Society, Providence, RI.
+
+\bibitem{PortierLog2026}
+Portier, A. (2026a).
+Exact logarithmic asymptotics of Pickands and Piterbarg constants as $\alpha \uparrow 2$.
+Companion manuscript.
+
+\bibitem{PortierBounds2026}
+Portier, A. (2026b).
+Explicit non-asymptotic two-sided bounds for Pickands' constants via Gaussian comparison, parabolic Airy suprema, and Hunter--Worsley inequalities.
+Companion manuscript.
+
+\bibitem{Shao1996}
+Shao, Q.-M. (1996).
+Bounds and estimators of a basic constant in extreme value theory of Gaussian processes.
+\emph{Statistica Sinica}, 6(1), 245--257.
+
+\bibitem{Slepian1962}
+Slepian, D. (1962).
+The one-sided barrier problem for Gaussian noise.
+\emph{Bell System Technical Journal}, 41(2), 463--501.
+
+\end{thebibliography}
+
+\end{document}
