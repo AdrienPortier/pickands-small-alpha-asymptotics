@@ -1,4 +1,4 @@
-# Exact Small-$\alpha$ Asymptotics and Freezing Transitions for Pickands and Piterbarg Constants
+# Exact Small-$`\alpha`$ Asymptotics and Freezing Transitions for Pickands and Piterbarg Constants
 
 **Adrien Portier**
 
@@ -11,12 +11,12 @@ The Pickands constants $`\mathcal{H}_\alpha`$ and Piterbarg constants $`\mathcal
 
 | Quantity | Exact small-$`\alpha`$ limit ($`\alpha \downarrow 0`$) | Reference |
 | :--- | :--- | :--- |
-| Finite-horizon $`\mathcal{H}_\alpha(T_\alpha(a))`$, $`T_\alpha(a) = (a/\alpha)^{1/\alpha}`$ | $`\alpha \log \mathcal{H}_\alpha(T_\alpha(a)) \to f(a) = 2\sqrt{2a} - a/2`$ if $`a \le 2`$, and $`3 + \log(a/2)`$ if $`a \ge 2`$ | Theorem 1.1(i) |
-| Continuous $`\mathcal{H}_\alpha`$ and fixed-mesh discrete $`\mathcal{H}_\alpha^\delta`$ | $`\alpha \log \mathcal{H}_\alpha - \log \alpha \to 3 - \log 2`$, i.e. $`(\mathcal{H}_\alpha \Gamma(1/\alpha))^\alpha \to e^2/2 \approx 3.6945`$ | Theorem 1.1(ii) |
-| Discrete $`\mathcal{H}_\alpha^\delta`$ with $`\alpha\delta^\alpha \to \lambda \ge 0`$ | $`\alpha \log \mathcal{H}_\alpha^\delta - \log\alpha \to h(\lambda) = 3 - \log 2 - \sqrt{2e\lambda}`$ if $`\lambda \le 2/e`$, and $`-\log\lambda`$ if $`\lambda \ge 2/e`$ | Theorem 1.4 |
-| Piterbarg constants $`\mathcal{P}_\alpha^{b,\mathbb{R}}`$, $`\mathcal{P}_\alpha^b`$ ($`b \gt 0`$) | $`\alpha \log \mathcal{P}_\alpha^{b,\mathbb{R}},\, \alpha \log \mathcal{P}_\alpha^b \to f^*(b) = 2 - \log(2b)`$ if $`b \le 1/2`$, and $`4/(1+2b)`$ if $`b \ge 1/2`$ | Theorem 1.2 |
-| Unit-interval fBm maximum $`\mathfrak{m}_\alpha = \mathrm{E}[\sup_{[0,1]} B_\alpha]`$ | $`\sqrt{\alpha}\,\mathfrak{m}_\alpha \to 2`$ | Theorem 1.3(i) |
-| Drifted fBm maximum $`\mathrm{E}[\sup(\sqrt{2}\,B_\alpha(t) - c\lvert t\rvert^\alpha)]`$ | $`\alpha\,\mathrm{E}[\sup(\sqrt{2}\,B_\alpha(t) - c\lvert t\rvert^\alpha)] \to 2/c`$ | Theorem 1.3(ii) |
+| Finite-horizon $`\mathcal{H}_\alpha(T_\alpha(a))`$, $`T_\alpha(a) = (a/\alpha)^{1/\alpha}`$ | $`\alpha \log \mathcal{H}_\alpha(T_\alpha(a)) \to f(a) = 2\sqrt{2a} - a/2`$ if $`a \le 2`$, and $`3 + \log(a/2)`$ if $`a \ge 2`$ | Theorem&nbsp;1.1(i) |
+| Continuous $`\mathcal{H}_\alpha`$ and fixed-mesh discrete $`\mathcal{H}_\alpha^\delta`$ | $`\alpha \log \mathcal{H}_\alpha - \log \alpha \to 3 - \log 2`$, i.e. $`(\mathcal{H}_\alpha \Gamma(1/\alpha))^\alpha \to e^2/2 \approx 3.6945`$ | Theorem&nbsp;1.1(ii) |
+| Discrete $`\mathcal{H}_\alpha^\delta`$ with $`\alpha\delta^\alpha \to \lambda \ge 0`$ | $`\alpha \log \mathcal{H}_\alpha^\delta - \log\alpha \to h(\lambda) = 3 - \log 2 - \sqrt{2e\lambda}`$ if $`\lambda \le 2/e`$, and $`-\log\lambda`$ if $`\lambda \ge 2/e`$ | Theorem&nbsp;1.4 |
+| Piterbarg constants $`\mathcal{P}_\alpha^{b,\mathbb{R}}`$, $`\mathcal{P}_\alpha^b`$ with $`b \gt 0`$ | $`\alpha \log \mathcal{P}_\alpha^{b,\mathbb{R}},\, \alpha \log \mathcal{P}_\alpha^b \to f^*(b) = 2 - \log(2b)`$ if $`b \le 1/2`$, and $`4/(1+2b)`$ if $`b \ge 1/2`$ | Theorem&nbsp;1.2 |
+| Unit-interval fBm maximum $`\mathfrak{m}_\alpha = \mathrm{E}[\sup_{[0,1]} B_\alpha]`$ | $`\sqrt{\alpha}\,\mathfrak{m}_\alpha \to 2`$ | Theorem&nbsp;1.3(i) |
+| Drifted fBm maximum $`\mathrm{E}[\sup(\sqrt{2}\,B_\alpha(t) - c\lvert t\rvert^\alpha)]`$ | $`\alpha\,\mathrm{E}[\sup(\sqrt{2}\,B_\alpha(t) - c\lvert t\rvert^\alpha)] \to 2/c`$ | Theorem&nbsp;1.3(ii) |
 
 ![Structure of the proofs](assets/proof-structure.png)
 
@@ -26,7 +26,7 @@ The Pickands constants $`\mathcal{H}_\alpha`$ and Piterbarg constants $`\mathcal
 
 > Figure 1 of the manuscript. (a) The limit $`f(a)`$ of $`\alpha\log\mathcal{H}_\alpha(T_\alpha(a))`$ (Theorem 1.1). (b) The limit $`f^*(b)`$ of $`\alpha\log\mathcal{P}_\alpha^{b,\mathbb{R}}`$, the Legendre transform of $`f`$ (Theorem 1.2). Solid and dash-dotted lines: the two expressions on either side of the transition (dot). Dashed lines: continuation of one expression beyond its range.
 
-![The normalized constant on (0, 2] and the limit for discrete constants](assets/base-and-sampling.png)
+![The normalized constant and the limit for discrete constants](assets/base-and-sampling.png)
 
 > Figure 2 of the manuscript. (a) The quantity $`(\mathcal{H}_\alpha\Gamma(1/\alpha))^\alpha`$ on $`(0,2]`$: limit $`e^2/2`$ as $`\alpha\downarrow0`$ (Theorem 1.1), previous bounds on this limit (vertical bar), proved bounds (shaded), simulated values of Dieker and Yakir (dots), and exact values at $`\alpha=1,2`$ (diamonds). The former conjecture is the horizontal line at height $`1`$. (b) The limit $`h(\lambda)`$ of Theorem 1.4 (solid and dash-dotted), with the upper bounds $`3-\log2`$ and $`-\log\lambda`$ (dashed).
 
