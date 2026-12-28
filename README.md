@@ -9,14 +9,18 @@ The Pickands constants $`\mathcal{H}_\alpha`$ and Piterbarg constants $`\mathcal
 
 ## Main results
 
-| Quantity | Exact small-$`\alpha`$ limit ($`\alpha \downarrow 0`$) | Reference |
+| Quantity | Exact small-$`\alpha`$ limit ($`\alpha \downarrow 0`$) | Result |
 | :--- | :--- | :--- |
-| Finite-horizon $`\mathcal{H}_\alpha(T_\alpha(a))`$, $`T_\alpha(a) = (a/\alpha)^{1/\alpha}`$ | $`\alpha \log \mathcal{H}_\alpha(T_\alpha(a)) \to f(a) = 2\sqrt{2a} - a/2`$ if $`a \le 2`$, and $`3 + \log(a/2)`$ if $`a \ge 2`$ | Theorem&nbsp;1.1(i) |
-| Continuous $`\mathcal{H}_\alpha`$ and fixed-mesh discrete $`\mathcal{H}_\alpha^\delta`$ | $`\alpha \log \mathcal{H}_\alpha - \log \alpha \to 3 - \log 2`$, i.e. $`(\mathcal{H}_\alpha \Gamma(1/\alpha))^\alpha \to e^2/2 \approx 3.6945`$ | Theorem&nbsp;1.1(ii) |
-| Discrete $`\mathcal{H}_\alpha^\delta`$ with $`\alpha\delta^\alpha \to \lambda \ge 0`$ | $`\alpha \log \mathcal{H}_\alpha^\delta - \log\alpha \to h(\lambda) = 3 - \log 2 - \sqrt{2e\lambda}`$ if $`\lambda \le 2/e`$, and $`-\log\lambda`$ if $`\lambda \ge 2/e`$ | Theorem&nbsp;1.4 |
-| Piterbarg constants $`\mathcal{P}_\alpha^{b,\mathbb{R}}`$, $`\mathcal{P}_\alpha^b`$ with $`b \gt 0`$ | $`\alpha \log \mathcal{P}_\alpha^{b,\mathbb{R}},\, \alpha \log \mathcal{P}_\alpha^b \to f^*(b) = 2 - \log(2b)`$ if $`b \le 1/2`$, and $`4/(1+2b)`$ if $`b \ge 1/2`$ | Theorem&nbsp;1.2 |
-| Unit-interval fBm maximum $`\mathfrak{m}_\alpha = \mathrm{E}[\sup_{[0,1]} B_\alpha]`$ | $`\sqrt{\alpha}\,\mathfrak{m}_\alpha \to 2`$ | Theorem&nbsp;1.3(i) |
-| Drifted fBm maximum $`\mathrm{E}[\sup(\sqrt{2}\,B_\alpha(t) - c\lvert t\rvert^\alpha)]`$ | $`\alpha\,\mathrm{E}[\sup(\sqrt{2}\,B_\alpha(t) - c\lvert t\rvert^\alpha)] \to 2/c`$ | Theorem&nbsp;1.3(ii) |
+| $`\mathcal{H}_\alpha(T_\alpha(a))`$ <sup>a</sup> | $`\alpha \log \mathcal{H}_\alpha(T_\alpha(a)) \to f(a) = 2\sqrt{2a} - a/2`$ if $`a \le 2`$, and $`3 + \log(a/2)`$ if $`a \ge 2`$ | Theorem&nbsp;1.1(i) |
+| $`\mathcal{H}_\alpha`$, and $`\mathcal{H}_\alpha^\delta`$ with $`\delta`$ fixed | $`\alpha \log \mathcal{H}_\alpha - \log \alpha \to 3 - \log 2`$, i.e. $`(\mathcal{H}_\alpha \Gamma(1/\alpha))^\alpha \to e^2/2 \approx 3.6945`$ | Theorem&nbsp;1.1(ii) |
+| $`\mathcal{H}_\alpha^\delta`$ with $`\alpha\delta^\alpha \to \lambda \ge 0`$ | $`\alpha \log \mathcal{H}_\alpha^\delta - \log\alpha \to h(\lambda) = 3 - \log 2 - \sqrt{2e\lambda}`$ if $`\lambda \le 2/e`$, and $`-\log\lambda`$ if $`\lambda \ge 2/e`$ | Theorem&nbsp;1.4 |
+| $`\mathcal{P}_\alpha^{b,\mathbb{R}}`$ and $`\mathcal{P}_\alpha^b`$, $`b \gt 0`$ | $`\alpha \log \mathcal{P}_\alpha^{b,\mathbb{R}}`$ and $`\alpha \log \mathcal{P}_\alpha^b`$ tend to $`f^*(b) = 2 - \log(2b)`$ if $`b \le 1/2`$, and $`4/(1+2b)`$ if $`b \ge 1/2`$ | Theorem&nbsp;1.2 |
+| $`\mathfrak{m}_\alpha`$ <sup>b</sup> | $`\sqrt{\alpha}\,\mathfrak{m}_\alpha \to 2`$ | Theorem&nbsp;1.3(i) |
+| $`M_\alpha(c)`$, $`c \gt 0`$ <sup>c</sup> | $`\alpha\,M_\alpha(c) \to 2/c`$ | Theorem&nbsp;1.3(ii) |
+
+- <sup>a</sup> Finite-horizon constant at $`T_\alpha(a) = (a/\alpha)^{1/\alpha}`$.
+- <sup>b</sup> Expected maximum of fractional Brownian motion on the unit interval, $`\mathfrak{m}_\alpha = \mathrm{E}[\sup_{[0,1]} B_\alpha]`$.
+- <sup>c</sup> Expected maximum with drift, $`M_\alpha(c) = \mathrm{E}[\sup(\sqrt{2}\,B_\alpha(t) - c\lvert t\rvert^\alpha)]`$.
 
 ![Structure of the proofs](assets/proof-structure.png)
 
