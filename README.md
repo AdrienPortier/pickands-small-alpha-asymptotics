@@ -3,6 +3,7 @@
 **Adrien Portier**
 
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/pickands-small-alpha-asymptotics.pdf)
+[![Hexagon](https://img.shields.io/badge/Hexagon-2612.09840-4b2e83.svg)](https://hexagonmath.org/2612.09840v1)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
 The Pickands constants $`\mathcal{H}_\alpha`$ and Piterbarg constants $`\mathcal{P}_\alpha^{b,\mathbb{R}}`$, $`\mathcal{P}_\alpha^b`$ ($`0 \lt \alpha \le 2`$) govern the exact leading tail coefficients of high-level excursions for stationary and non-stationary Gaussian processes with local correlation $`1 - |t|^\alpha + o(|t|^\alpha)`$, as well as overflow tails in Gaussian fluid queues. The [manuscript](paper/pickands-small-alpha-asymptotics.pdf) determines their exact logarithmic asymptotics as $`\alpha \downarrow 0`$. In particular, $`(\mathcal{H}_\alpha\Gamma(1/\alpha))^\alpha`$ tends to $`e^2/2`$; the previous bounds on this limit were $`1.15279`$ (Harper, 2017) and $`7.81`$ (Borovkov, Mishura, Novikov, and Zhitlukhin, 2018). The limits for the finite-horizon Pickands constants and for the Piterbarg constants each have a $`C^2`$ transition, and the discrete constants change regime at the mesh $`\delta = (\lambda/\alpha)^{1/\alpha}`$ with $`\lambda = 2/e`$.
@@ -64,6 +65,7 @@ latexmk -pdf pickands-small-alpha-asymptotics.tex
   title  = {Exact Small-$\alpha$ Asymptotics and Freezing Transitions for {P}ickands and {P}iterbarg Constants},
   author = {Portier, Adrien},
   year   = {2026},
-  note   = {Preprint}
+  note   = {Preprint, Hexagon 2612.09840},
+  url    = {https://hexagonmath.org/2612.09840v1}
 }
 ```
