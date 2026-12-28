@@ -53,7 +53,7 @@ latexmk -pdf pickands-small-alpha-asymptotics.tex
 
 ## Companion repositories
 
-- [pickands-logarithmic-asymptotics](https://github.com/AdrienPortier/pickands-logarithmic-asymptotics): exact logarithmic asymptotics as $`\alpha \uparrow 2`$.
+- [pickands-logarithmic-asymptotics](https://github.com/AdrienPortier/pickands-logarithmic-asymptotics): exact logarithmic asymptotics as $`\alpha \uparrow 2`$ ([Hexagon](https://hexagonmath.org/2612.09830v1)).
 - [pickands-explicit-bounds](https://github.com/AdrienPortier/pickands-explicit-bounds): certified non-asymptotic two-sided bounds on $`\mathcal{H}_\alpha`$ and computer-assisted disproof of $`\mathcal{H}_\alpha = 1/\Gamma(1/\alpha)`$ on $`[1.76, 2)`$.
 - [pickands-nonexistence](https://github.com/AdrienPortier/pickands-nonexistence): nonexistence of closed-form formulas.
 
